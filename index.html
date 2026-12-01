@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAARIX.TV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0a0809;--s1:#141012;--s2:#1d1619;--tx:#f4eeee;--mu:#9a8d90;--ac:#e5322d;--ac2:#ff8a3d;--ln:#2a2023;box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(900px 500px at 85% -10%,#3a0f10aa,transparent),radial-gradient(700px 400px at -10% 40%,#2a120a66,transparent)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.logo{font:800 24px Syne,Impact,sans-serif;letter-spacing:.04em;display:inline-flex;align-items:center;gap:6px}
+.logo b{background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo i{font:700 10px Inter;letter-spacing:.15em;border:1.5px solid var(--ac);color:var(--ac);padding:1px 5px;border-radius:4px;font-style:normal}
+.logo.big{font-size:clamp(40px,8vw,72px)}.logo.big i{font-size:16px}
+#pf{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;text-align:center}
+#pf h1{font:800 clamp(30px,5vw,48px) Syne,sans-serif}
+.grid{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;max-width:760px}
+.pi{width:112px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mu);transition:.2s}
+.pi:hover{color:var(--tx);transform:translateY(-4px)}
+.av{width:100%;aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-size:48px;border:2px solid transparent;transition:.2s}
+.pi:hover .av{border-color:#fff8}
+.add .av{background:var(--s1);border:2px dashed #4a3c40;color:var(--mu);font-size:40px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:22px;padding:14px 4vw;background:linear-gradient(#0a0809f2,#0a0809b0);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+nav .lk{display:flex;gap:18px;flex:1;overflow-x:auto}
+nav .lk button{color:var(--mu);font-weight:500;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
+nav .lk button:hover{color:var(--tx)}nav .lk button.on{color:var(--tx);border-color:var(--ac)}
+#q{background:var(--s1);border:1px solid var(--ln);color:var(--tx);border-radius:99px;padding:7px 14px;width:min(200px,30vw);font:inherit}
+#q:focus{outline:2px solid var(--ac)}
+.me{position:relative}.me>.av{width:38px;font-size:20px;border-radius:10px}
+.menu{position:absolute;right:0;top:48px;width:250px;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:8px;box-shadow:0 20px 50px #000a;display:none}
+.menu.o{display:block}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:8px;text-align:left;color:var(--tx)}
+.menu button:hover{background:var(--s2)}
+.menu .av{width:28px;font-size:16px;border-radius:7px}.menu hr{border:0;border-top:1px solid var(--ln);margin:6px 0}
+.menu small{display:block;padding:6px 10px;color:var(--mu);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+main{padding:0 0 60px}
+.hero{margin:26px 0 10px;border-radius:24px;padding:clamp(24px,5vw,56px);position:relative;overflow:hidden;border:1px solid var(--ln);min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.hero .big{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:clamp(120px,22vw,260px);opacity:.18}
+.hero h2{font:800 clamp(34px,6vw,68px)/1 Syne,sans-serif;max-width:700px}.hero p{max-width:560px;color:#d8cccd}
+.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac2);font-weight:600}
+.meta{display:flex;gap:10px;align-items:center;color:var(--mu);flex-wrap:wrap}
+.age{background:var(--ac);color:#fff;font-weight:700;font-size:11px;padding:2px 7px;border-radius:5px}
+.btn{padding:11px 22px;border-radius:10px;font-weight:600;transition:.15s}
+.pri{background:var(--ac);color:#fff}.pri:hover{background:#ff453f}
+.sec{background:#ffffff18;border:1px solid #ffffff22}.sec:hover{background:#ffffff28}
+.row{margin-top:34px}.row h3{font:700 20px Syne,sans-serif;margin-bottom:12px}
+.rail{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x proximity}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:#3a2a2d;border-radius:9px}
+.card{flex:none;width:170px;scroll-snap-align:start;cursor:pointer;position:relative;transition:.2s}
+.card:hover{transform:scale(1.05);z-index:2}
+.po{aspect-ratio:2/3;border-radius:14px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid #ffffff14;overflow:hidden}
+.po .ic{font-size:54px;filter:drop-shadow(0 4px 14px #000a)}.po span{font:700 13px Syne;text-align:center;padding:0 10px;text-shadow:0 2px 8px #000}
+.po .age{position:absolute;top:8px;right:8px}
+.fav{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:50%;background:#000a;display:grid;place-items:center;font-size:14px}
+.top .card{width:240px;display:flex;align-items:flex-end}.top .card .po{width:150px;margin-left:-14px}
+.top .n{font:800 150px/0.8 Syne;color:transparent;-webkit-text-stroke:3px #6a2326}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;margin-top:20px}.gr .card{width:auto}
+h2.pg{font:800 30px Syne;margin:30px 0 4px}
+.mo{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:50;padding:16px}.mo.o{display:grid}
+.bx{background:var(--s1);border:1px solid var(--ln);border-radius:20px;padding:26px;width:min(480px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.bx h3{font:800 24px Syne}
+input.t{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:11px 13px;color:var(--tx);font:inherit;width:100%}
+input.t:focus{outline:2px solid var(--ac)}
+.pk{display:flex;gap:8px;flex-wrap:wrap}.pk button{width:44px;height:44px;border-radius:10px;font-size:22px;border:2px solid transparent;display:grid;place-items:center}
+.pk button.on{border-color:#fff}
+.st{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:22px;margin-top:18px;display:flex;flex-direction:column;gap:14px;max-width:620px}
+.st label{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mu)}
+select{background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:6px 10px}
+.danger{color:#ff6b66}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--s2);border:1px solid var(--ln);padding:10px 18px;border-radius:99px;display:none;z-index:60}
+@media(max-width:700px){nav{gap:10px}.logo{font-size:18px}#q{display:none}.card{width:130px}.top .n{font-size:110px}.top .card{width:190px}.top .card .po{width:120px}}
+
+nav{position:fixed;left:0;right:0;top:0;background:linear-gradient(#000d,transparent);border:0;backdrop-filter:none;transition:background .3s;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+nav.sc{background:#0a0809}
+.me>button{display:flex;align-items:center;gap:6px}.me button .av{width:34px;border-radius:6px}.cr{font-size:11px;color:var(--mu)}
+.me:hover .menu{display:block}.menu{top:100%}.menu::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
+.av svg,.pk svg{width:72%;height:72%}
+.pgw{padding:96px 4vw 0;max-width:1400px;margin:auto}
+.bb{position:relative;min-height:min(88vh,780px);display:flex;align-items:flex-end;padding:0 4vw 150px;overflow:hidden}
+.bb::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 30%,var(--a),transparent 65%),linear-gradient(160deg,var(--a),var(--b))}
+.bb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0809e6 0%,#0a080960 50%,transparent),linear-gradient(0deg,#0a0809 4%,transparent 45%)}
+.bb>*{position:relative;z-index:1}.bb .in{max-width:560px;display:flex;flex-direction:column;gap:16px}
+.bb h2{font:800 clamp(40px,7vw,84px)/.95 Syne,sans-serif;text-transform:uppercase;text-shadow:0 4px 30px #000a}
+.ser{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.3em;font-size:13px;color:#ddd}.ser b{color:var(--ac);font:800 28px Syne;letter-spacing:0}
+.t10{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px}.t10 u{background:var(--ac);text-decoration:none;font:800 11px Syne;padding:4px 6px;border-radius:4px;line-height:1.1;text-align:center}
+.bb p{font-size:18px;text-shadow:0 2px 10px #000}
+.bbage{position:absolute;right:0;bottom:170px;background:#33333399;border-left:3px solid #fff;padding:8px 36px 8px 14px;font-size:15px}
+.btn svg{width:22px;height:22px;vertical-align:-5px;margin-right:8px;fill:currentColor}
+.btn.wh{background:#fff;color:#000;font-size:18px;padding:12px 28px}.btn.wh:hover{background:#ffffffbb}
+.btn.gy{background:#6d6d6eb3;color:#fff;font-size:18px;padding:12px 28px}.btn.gy:hover{background:#6d6d6e80}
+.rows{padding:0 4vw;margin-top:-110px;position:relative;z-index:2}
+.row h3{font:600 22px Inter,sans-serif}.rw{position:relative}
+.ar{position:absolute;top:0;bottom:14px;width:4vw;background:#000a;font-size:30px;opacity:0;z-index:6;transition:.2s}.rw:hover .ar{opacity:1}.ar.l{left:-4vw}.ar.r{right:-4vw}
+.card{width:200px}.card.l{width:290px}.card:hover{transform:scale(1.1);z-index:5;box-shadow:0 14px 40px #000c}
+.po{aspect-ratio:2/3;border-radius:6px;background:linear-gradient(160deg,var(--a),var(--b));justify-content:flex-end;align-items:stretch;padding:12px;gap:4px;border:0}
+.po.l{aspect-ratio:16/9}
+.po::before{content:"";position:absolute;inset:0;opacity:.4}
+.p0::before{background:repeating-linear-gradient(120deg,#fff1 0 2px,transparent 2px 14px)}
+.p1::before{background:radial-gradient(circle at 80% 20%,#fff3 0 28%,transparent 29%),radial-gradient(circle at 80% 20%,transparent 0 40%,#fff3 41% 42%,transparent 43%)}
+.p2::before{background:linear-gradient(135deg,transparent 55%,#0006 55%),linear-gradient(45deg,#fff1 25%,transparent 25%)}
+.p3::before{background:repeating-radial-gradient(circle at 100% 100%,#fff1 0 2px,transparent 2px 16px)}
+.po::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,transparent 60%)}
+.po>*{position:relative;z-index:1}
+.po strong{font:800 clamp(15px,1.6vw,20px)/1.05 Syne,sans-serif;text-transform:uppercase;text-shadow:0 2px 10px #000}
+.po small{font-size:9px;letter-spacing:.25em;color:#ffffffbb;font-weight:600}
+.po .k{position:absolute;top:8px;left:10px;font:800 16px Syne;color:var(--ac)}
+.po .age{background:#0009;border:1px solid #fff6;border-radius:3px}
+.ov{position:absolute;left:0;right:0;bottom:0;padding:10px;background:linear-gradient(0deg,#000,#000d 75%,transparent);opacity:0;transition:.2s;z-index:3!important;display:flex;flex-direction:column;gap:6px}.card:hover .ov{opacity:1}
+.rb{width:32px;height:32px;border-radius:50%;border:2px solid #ffffff88;display:grid;place-items:center;background:#0008}.rb.w{background:#fff;border-color:#fff}.rb svg{width:16px;height:16px;fill:#fff}.rb.w svg{fill:#000}
+.tp .po{width:150px;flex:none}.top .card .po{margin-left:-14px}
+@media(max-width:700px){.card{width:130px}.card.l{width:200px}.ar{display:none}.bb{padding-bottom:110px}.rows{margin-top:-70px}.bbage{display:none}}
+
+.mu{color:var(--mu)}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;width:100%;max-width:900px;margin-top:18px}
+.plc{text-align:left;background:var(--s1);border:2px solid var(--ln);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative;transition:.2s}
+.plc:hover{border-color:#5a3a3e}.plc.on{border-color:var(--ac);background:linear-gradient(160deg,#3a0f10,var(--s1))}
+.plc h3{font:800 22px Syne}.plc .pr{font:800 30px Syne}.plc small{font:400 14px Inter;color:var(--mu)}
+.plc .f{color:var(--mu);font-size:14px;padding-top:8px;border-top:1px solid var(--ln)}.plc .f b{display:block;color:var(--tx);font-size:13px}
+.pop{position:absolute;top:-11px;left:18px;background:var(--ac);font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px}
+.ac{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+.ac aside{display:flex;flex-direction:column;gap:4px}.bk{text-align:left;padding:8px 0 22px;font-size:14px}
+.sd{text-align:left;padding:14px 16px;border-radius:10px;color:var(--mu);font-weight:600;border:2px solid transparent;white-space:nowrap}.sd.on{color:var(--tx);border-color:var(--tx)}
+.at{font:800 38px Syne,sans-serif}
+.cd{background:var(--s1);border:1px solid var(--ln);border-radius:14px;overflow:hidden;margin-top:14px}
+.cd h3{font:700 20px Inter}
+.bd{display:inline-block;margin-top:16px;background:linear-gradient(90deg,#3b3a9a,var(--ac));padding:6px 24px;border-radius:0 99px 99px 0;font-weight:600;font-size:13px}
+.lr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-top:1px solid var(--ln);cursor:pointer;font-weight:600}.lr:hover{background:var(--s2)}
+.lr small{display:block;color:var(--mu);font-weight:400;font-size:13px}.lr i{font-style:normal;font-size:22px}.lr span:first-child{flex:1}
+.mini{display:flex}.mini .av{width:30px;border-radius:50%;margin-left:-6px;font-size:0}
+@media(max-width:800px){.ac{grid-template-columns:1fr;gap:10px}.ac aside{flex-direction:row;overflow-x:auto}.bk{display:none}}
+</style></head><body>
+<div id="app"></div><div class="mo" id="mo"><div class="bx" id="bx"></div></div><div id="toast"></div>
+<script>
+const C=[
+{id:1,t:"Welcome to the Goulag",k:"serie",y:2023,a:16,g:["Drame","Histoire"],r:9.2,s:3,ic:"🏢",c:["#2a1650","#0f0a1f"],d:"Plongez dans l’histoire sombre et captivante d’un drame historique intense. Une série qui vous hantera longtemps après le générique de fin."},
+{id:2,t:"Les Âmes Perdues",k:"serie",y:2022,a:18,g:["Horreur","Paranormal"],r:8.7,s:4,ic:"👻",c:["#3a0f2a","#12060e"],d:"Chaque nuit, ils reviennent. Une enquête paranormale qui ne laisse personne indemne."},
+{id:3,t:"Le Pacte",k:"serie",y:2023,a:16,g:["Thriller","Mystère"],r:8.4,s:2,ic:"🎯",c:["#4a2312","#120805"],d:"Un contrat signé dans l’ombre, une cible impossible à abandonner."},
+{id:4,t:"Sevran : La Zone",k:"film",y:2024,a:16,g:["Action","Urbain"],r:7.6,ic:"🏙️",c:["#1b2347","#080a18"],d:"Une nuit, un quartier, aucune règle."},
+{id:5,t:"2.7.0 : Double Lames",k:"film",y:2023,a:18,g:["Action","Crime"],r:7.1,ic:"⚔️",c:["#4a1015","#120406"],d:"Deux lames, un seul survivant."},
+{id:6,t:"Or Noir",k:"film",y:2022,a:16,g:["Thriller","Argent"],r:6.8,ic:"🪙",c:["#4a3a0d","#120e04"],d:"Le pétrole fait des fortunes… et des cadavres."},
+{id:7,t:"Chargé",k:"film",y:2024,a:18,g:["Action","Violence"],r:6.5,ic:"⚡",c:["#4a0f0f","#120505"],d:"Pleine charge, zéro pitié."},
+{id:8,t:"La Rue en Feu",k:"film",y:2023,a:16,g:["Drame","Urbain"],r:6.2,ic:"🔥",c:["#4a2a0d","#120a04"],d:"Quand la rue s’embrase, chacun choisit son camp."},
+{id:9,t:"Bouchon de Liège",k:"film",y:2024,a:13,g:["Comédie","Vin"],r:5.9,ic:"🍷",c:["#4a1a24","#12060a"],d:"Une comédie pétillante entre vignes et malentendus."},
+{id:10,t:"Les 9 Cercles",k:"serie",y:2020,a:16,g:["Fantastique","Épique"],r:8.1,s:9,ic:"⭕",c:["#2a1050","#0c0618"],d:"Neuf cercles, neuf épreuves, une seule sortie."},
+{id:11,t:"Cauchemar aux Goulag",k:"serie",y:2022,a:16,g:["Comédie","Humour"],r:8.5,s:8,ic:"🍳",c:["#4a2a0d","#140a04"],d:"La parodie hilarante du célèbre show culinaire. Quand la cuisine rencontre l’enfer !"},
+{id:12,t:"Démon",k:"film",y:2024,a:18,g:["Horreur"],r:7.3,ic:"😈",c:["#4a0f14","#120406"],d:"On ne l’invoque qu’une fois."},
+{id:13,t:"Rédemption",k:"serie",y:2021,a:16,g:["Drame"],r:7.9,s:2,ic:"✝️",c:["#1f3a20","#081008"],d:"Payer sa dette, ou la transmettre."},
+{id:14,t:"Terres Brûlées",k:"doc",y:2023,a:13,g:["Documentaire"],r:7.4,ic:"🌍",c:["#3a2a10","#100a04"],d:"Voyage au cœur des paysages que l’on détruit."},
+{id:15,t:"Dans l’Ombre du Pouvoir",k:"doc",y:2022,a:13,g:["Documentaire"],r:7.8,ic:"🕴️",c:["#1a2a3a","#060a10"],d:"Enquête sur ceux que l’on ne voit jamais."},
+{id:16,t:"Les Oubliés",k:"doc",y:2024,a:13,g:["Documentaire"],r:8.0,ic:"🕯️",c:["#2a2a2a","#0a0a0a"],d:"Trois histoires que personne n’a racontées."}];
+const AV=[0,1,2,3,4,5,6,7],
+EY=['<circle cx="34" cy="42" r="6"/><circle cx="66" cy="42" r="6"/>','<rect x="28" y="34" width="12" height="16" rx="6"/><rect x="60" y="34" width="12" height="16" rx="6"/>','<path d="M27 46q7-12 14 0M59 46q7-12 14 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>','<circle cx="34" cy="42" r="6"/><path d="M58 42h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'],
+MO=['<path d="M30 64q20 18 40 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>','<path d="M32 62h36q-4 20-18 20t-18-20z"/>','<path d="M34 72h32" stroke="#fff" stroke-width="5" stroke-linecap="round"/>','<path d="M30 68q20-10 40 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'],
+face=a=>`<svg viewBox="0 0 100 100" fill="#fff">${EY[a%4]}${MO[a>>1&3]}</svg>`,
+PL='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PS='<svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>',CK='<svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>',IN='<svg viewBox="0 0 24 24"><path d="M11 17h2v-6h-2zm1-15a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zM11 9h2V7h-2z"/></svg>',
+CL=["#e5322d","#ff8a3d","#8a3df0","#2d8de5","#2dc57a","#e52d8a"];
+let P=[],cur=null,view="home",qs="";
+try{P=JSON.parse(localStorage.getItem("kx2")||"[]")}catch(e){}
+let A=null,sub="home",selp="std";try{A=JSON.parse(localStorage.getItem("kx2a")||"null")}catch(e){}
+let ref=null,VW=null,tmr;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const persist=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{ref&&ref.set({P,A:A||null}).catch(()=>toast("Sauvegarde impossible pour le moment"))},400)};
+const sa=()=>{if(ref)persist();else try{localStorage.setItem("kx2a",JSON.stringify(A))}catch(e){}};
+async function boot(){
+$("#app").innerHTML=`<div id="pf">${logo(1)}<p class="mu">Connexion…</p></div>`;
+try{const u=await claude.use("user"),db=await claude.use("db");
+if(u&&db){VW=await u.me();if(VW.id){const r=db.doc("data/users/"+VW.id+"/kaarix"),sn=await Promise.race([r.get(),new Promise((_,j)=>setTimeout(j,10000))]),d=sn.exists?sn.data():null;P=d&&d.P||[];A=d&&d.A||null;ref=r}}}catch(e){ref=null}
+A?profiles():plans()}
+const PLANS=[{id:"ess",n:"Essentiel",p:3.99,q:"720p HD",e:1,pub:1},{id:"std",n:"Standard",p:8.99,q:"1080p Full HD",e:2,pop:1},{id:"prem",n:"Premium",p:14.99,q:"4K Ultra HD + HDR",e:4}];
+const sv=()=>{if(ref)persist();else try{localStorage.setItem("kx2",JSON.stringify(P))}catch(e){}};
+const $=s=>document.querySelector(s),me=()=>P[cur];
+const av=(p,x="")=>`<div class="av" style="background:${p.col}${x}">${face(p.av)}</div>`;
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2200)}
+function logo(b){return `<span class="logo ${b?"big":""}">KAARI<b>X</b><i>TV</i></span>`}
+function profiles(){
+$("#app").innerHTML=`<div id="pf">${logo(1)}<h1>Qui regarde ?</h1><div class="grid">${P.map((p,i)=>`<button class="pi" onclick="pick(${i})">${av(p)}${p.n}</button>`).join("")}${P.length<5?`<button class="pi add" onclick="addP()"><div class="av">+</div>Ajouter un profil</button>`:""}</div></div>`}
+function pick(i){cur=i;view="home";qs="";app()}
+function addP(){modal(`<h3>Nouveau profil</h3><input class="t" id="nn" maxlength="14" placeholder="Prénom ou pseudo"><div class="pk" id="pa">${AV.map((a,i)=>`<button class="${i?"":"on"}" style="background:${CL[i%6]}" onclick="sel(this)">${face(a)}</button>`).join("")}</div><div style="display:flex;gap:10px"><button class="btn pri" onclick="mk()">Créer</button><button class="btn sec" onclick="cm()">Annuler</button></div>`);$("#nn").focus()}
+function sel(b){b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
+function mk(){const n=$("#nn").value.trim();if(!n)return toast("Entre un nom");const b=[...$("#pa").children],i=b.findIndex(x=>x.classList.contains("on"));
+P.push({n,av:AV[i],col:CL[i%6],fav:[],max:18,auto:true});sv();cm();cur==null?profiles():(app())}
+function modal(h){$("#bx").innerHTML=h;$("#mo").classList.add("o")}
+function cm(){$("#mo").classList.remove("o")}
+$("#mo").onclick=e=>{if(e.target.id=="mo")cm()};
+document.onclick=e=>{if(!e.target.closest(".me"))document.querySelectorAll(".menu").forEach(m=>m.classList.remove("o"))};
+const ok=()=>C.filter(c=>c.a<=me().max);
+const star=id=>me().fav.includes(id);
+function tog(id,e){e&&e.stopPropagation();const f=me().fav,i=f.indexOf(id);i<0?f.push(id):f.splice(i,1);sv();toast(i<0?"Ajouté à Ma Liste":"Retiré de Ma Liste");app(1)}
+function card(c,l,n){return `<div class="card ${l?"l":""} ${n?"tp":""}" onclick="info(${c.id})">${n?`<span class="n">${n}</span>`:""}<div class="po p${c.id%4} ${l?"l":""}" style="--a:${c.c[0]};--b:${c.c[1]}"><i class="k">K</i><strong>${c.t}</strong><small>${c.k=="serie"?"SÉRIE":c.k=="doc"?"DOCUMENTAIRE":"FILM"}</small><b class="age">${c.a}+</b><div class="ov"><div style="display:flex;gap:6px"><span class="rb w">${PL}</span><span class="rb" onclick="tog(${c.id},event)">${star(c.id)?CK:PS}</span></div><div class="meta" style="font-size:11px;gap:6px"><span style="color:#46d369;font-weight:700">${Math.round(c.r*10)}% pertinent</span><span>${c.y}</span></div><div style="font-size:11px;color:#ccc">${c.g.join(" • ")}</div></div></div></div>`}
+function sc(b,d){b.parentNode.querySelector(".rail").scrollBy({left:d*window.innerWidth*.8,behavior:"smooth"})}
+function info(id){const c=C.find(x=>x.id==id);modal(`<div class="po p${c.id%4} l" style="--a:${c.c[0]};--b:${c.c[1]};aspect-ratio:16/8;border-radius:12px"><i class="k">K</i><strong style="font-size:28px">${c.t}</strong></div><div class="meta"><span style="color:#46d369;font-weight:700">${Math.round(c.r*10)}% pertinent</span><span>${c.y}</span><b class="age">${c.a}+</b><span>${c.s?c.s+" saisons":c.k=="doc"?"Documentaire":"Film"}</span></div><p style="color:#d8cccd">${c.d}</p><div class="meta">${c.g.join(" • ")}</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn wh" onclick="toast('Lecteur vidéo à connecter')">${PL}Lecture</button><button class="btn gy" onclick="tog(${c.id});cm()">${star(c.id)?CK:PS}${star(c.id)?"Dans Ma Liste":"Ma Liste"}</button></div>`)}
+function home(L){const h=L.find(c=>c.id==1)||L[0];if(!h)return"";const top=[...L].sort((a,b)=>b.r-a.r).slice(0,10);
+const rl=(t,l,w,tp)=>l.length?`<section class="row ${tp?"top":""}"><h3>${t}</h3><div class="rw"><button class="ar l" onclick="sc(this,-1)">‹</button><div class="rail">${l.map((c,i)=>card(c,w,tp?i+1:0)).join("")}</div><button class="ar r" onclick="sc(this,1)">›</button></div></section>`:"";
+return `<header class="bb" style="--a:${h.c[0]};--b:${h.c[1]}"><div class="in"><div class="ser"><b>K</b> SÉRIE</div><h2>${h.t}</h2><div class="t10"><u>TOP<br>10</u>N° 1 des séries en Belgique aujourd’hui</div><p>${h.d}</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn wh" onclick="toast('Lecteur vidéo à connecter')">${PL}Lecture</button><button class="btn gy" onclick="info(${h.id})">${IN}Plus d’infos</button></div></div><div class="bbage">${h.a}+</div></header><div class="rows">${rl("Ma Liste",L.filter(c=>star(c.id)),1)}${rl("Tendances actuelles",L.filter(c=>c.r>7),1)}${rl("Top 10 en Belgique aujourd’hui",top,0,1)}${rl("Recommandé pour toi",[...L].reverse())}${rl("Séries à dévorer",L.filter(c=>c.k=="serie"),1)}${rl("Frissons",L.filter(c=>c.g.some(g=>["Horreur","Paranormal","Thriller"].includes(g))))}${rl("Documentaires",L.filter(c=>c.k=="doc"),1)}</div>`}
+function body(){const h=body0();return view=="home"?h:`<div class="pgw">${h}</div>`}
+function body0(){const L=ok();
+if(view=="settings")return account();
+if(view=="search"){const r=L.filter(c=>(c.t+c.g.join()).toLowerCase().includes(qs.toLowerCase()));return `<h2 class="pg">Résultats pour « ${qs} »</h2><div class="gr">${r.map(c=>card(c)).join("")||"<p style='color:var(--mu)'>Rien trouvé.</p>"}</div>`}
+if(view=="list"){const r=L.filter(c=>star(c.id));return `<h2 class="pg">Ma Liste</h2><div class="gr">${r.map(c=>card(c)).join("")||"<p style='color:var(--mu)'>Ajoute des titres avec le cœur 🤍</p>"}</div>`}
+if(view=="series"||view=="films"){const r=L.filter(c=>c.k==(view=="films"?"film":"serie"));return `<h2 class="pg">${view=="films"?"Films":"Séries"}</h2><div class="gr">${r.map(c=>card(c)).join("")}</div>`}
+return home(L)}
+const fd=d=>new Date(d).toLocaleDateString("fr-BE",{day:"numeric",month:"long",year:"numeric"});
+const planCards=()=>`<div class="pl">${PLANS.map(p=>`<button class="plc ${p.id==selp?"on":""}" onclick="chp('${p.id}')">${p.pop?'<span class="pop">Le plus populaire</span>':""}<h3>${p.n}</h3><div class="pr">${p.p.toFixed(2).replace(".",",")} €<small> /mois</small></div><div class="f"><b>Qualité vidéo</b>${p.q}</div><div class="f"><b>Écrans simultanés</b>${p.e}</div><div class="f"><b>Publicités</b>${p.pub?"Quelques publicités":"Aucune"}</div></button>`).join("")}</div>`;
+function chp(id){selp=id;cur==null?plans():app()}
+function plans(){cur=null;$("#app").innerHTML=`<div id="pf">${logo()}<span class="tag">${VW?"Bienvenue "+esc(VW.name)+" · ":""}Dernière étape</span><h1>Choisissez l’offre qui vous convient</h1>${planCards()}<p class="mu" style="font-size:13px">Sans engagement, résiliable à tout moment. Démonstration : aucun paiement réel.</p><button class="btn pri" style="padding:14px 60px" onclick="A={plan:selp,since:new Date().toISOString(),method:'Carte bancaire'};sa();profiles()">Suivant</button></div>`}
+function sb(x){sub=x;if(x=="plan")selp=A.plan;app();scrollTo(0,0)}
+function payM(){modal(`<h3>Mode de paiement</h3>${["Carte bancaire","Bancontact","PayPal","Mon opérateur (Proximus, Orange…)"].map(m=>`<button class="btn sec" style="text-align:left" onclick="A.method='${m}';sa();cm();app()">${m}</button>`).join("")}<p class="mu" style="font-size:12px">Démonstration : aucun paiement ni numéro de carte n’est enregistré.</p>`)}
+function resetD(){if(!confirm("Tout effacer (profils et abonnement) ?"))return;try{localStorage.removeItem("kx2");localStorage.removeItem("kx2a")}catch(e){}if(ref)ref.delete().catch(()=>{});P=[];A=null;cur=null;plans()}
+function account(){const pl=PLANS.find(x=>x.id==A.plan),nx=new Date(A.since);nx.setMonth(nx.getMonth()+1);
+const lr=(t,d,f)=>`<div class="lr" onclick="${f}"><span>${t}${d?`<small>${d}</small>`:""}</span><i>›</i></div>`;let m="";
+if(sub=="home")m=`<h1 class="at">Compte</h1><p class="mu">Détails de l’abonnement</p><div class="cd"><span class="bd">Abonnement débuté en ${new Date(A.since).toLocaleDateString("fr-BE",{month:"long",year:"numeric"})}</span><div style="padding:18px 24px"><h3>Offre ${pl.n}</h3><p class="mu">Prochain paiement : ${fd(nx)}</p><b style="font-size:14px">Facturé via ${A.method}</b><p class="mu" style="font-size:13px;margin-top:8px">${ref?"Connecté en tant que "+esc(VW.name)+(VW.email?" · "+esc(VW.email):""):"Mode local : tes données restent sur cet appareil."}</p></div>${lr("Gérer l’abonnement","","sb('plan')")}</div><p class="mu" style="margin-top:28px">Liens rapides</p><div class="cd">${lr("Changer d’offre","","sb('plan')")}${lr("Gérer votre mode de paiement","","payM()")}${lr("Gérer les accès et les appareils","","sb('dev')")}${lr("Sécurité et connexion","","sb('sec')")}${lr("Ajuster le contrôle parental","","sb('prof')")}${lr("Modifier les paramètres","Langues, sous-titres, lecture automatique, notifications et plus","sb('prof')")}</div><div class="cd"><div class="lr" onclick="sb('prof')"><span>Gérer les profils<small>${P.length} profil${P.length>1?"s":""}</small></span><span class="mini">${P.map(p=>av(p)).join("")}</span><i>›</i></div></div><button class="mu" style="margin-top:30px;font-size:13px;text-decoration:underline" onclick="resetD()">Réinitialiser la démo</button>`;
+if(sub=="plan")m=`<h1 class="at">Abonnement</h1><p class="mu">Offre actuelle : ${pl.n}</p>${planCards()}<button class="btn pri" style="margin-top:18px" onclick="A.plan=selp;sa();toast('Offre mise à jour');sub='home';app()">Confirmer</button>`;
+if(sub=="sec")m=`<h1 class="at">Sécurité</h1><div class="st"><label>E-mail<input class="t" id="ae" value="${A.email||""}" placeholder="toi@exemple.be" style="max-width:260px"></label><button class="btn pri" style="align-self:start" onclick="A.email=$('#ae').value.trim();sa();toast('E-mail enregistré')">Enregistrer</button></div><div class="st"><h3>Connexion</h3><p class="mu">Ta connexion et ton mot de passe sont gérés par ton compte claude.ai. Les paiements restent fictifs.</p></div>`;
+if(sub=="dev")m=`<h1 class="at">Appareils</h1><div class="cd"><div class="lr"><span>Ce navigateur<small>Actif maintenant</small></span></div></div><p class="mu" style="margin:14px 0">Ton offre ${pl.n} autorise ${pl.e} écran${pl.e>1?"s":""} en simultané.</p><button class="btn sec" onclick="toast('Déconnecté de tous les appareils (démo)')">Se déconnecter de tous les appareils</button>`;
+if(sub=="prof")m=`<h1 class="at">Profils</h1><div style="display:flex;gap:16px;flex-wrap:wrap;margin:16px 0">${P.map((p,i)=>`<button class="pi" style="width:76px" onclick="cur=${i};app()">${av(p,i==cur?";border-color:#fff":"")}${p.n}</button>`).join("")}${P.length<5?`<button class="pi add" style="width:76px" onclick="addP()"><div class="av">+</div>Ajouter</button>`:""}</div>${settings()}`;
+return `<div class="ac"><aside><button class="bk" onclick="go('home')">← Retour à KAARIX</button>${[["home","Présentation"],["plan","Abonnement"],["sec","Sécurité"],["dev","Appareils"],["prof","Profils"]].map(([k,l])=>`<button class="sd ${sub==k?"on":""}" onclick="sb('${k}')">${l}</button>`).join("")}</aside><section>${m}</section></div>`}
+function settings(){const p=me();return `<div class="st"><h3 style="font:700 18px Syne">Profil actif</h3><input class="t" id="en" value="${p.n}" maxlength="14"><div class="pk">${AV.map((a,i)=>`<button class="${a==p.av?"on":""}" style="background:${CL[i%6]}" onclick="sel(this);this.parentNode.dataset.i=${i}">${face(a)}</button>`).join("")}</div>
+<label>Classification maximale<select id="em">${[13,16,18].map(v=>`<option ${v==p.max?"selected":""} value="${v}">${v}+</option>`).join("")}</select></label>
+<label>Lecture automatique<input type="checkbox" id="ea" ${p.auto?"checked":""}></label>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" onclick="saveS()">Enregistrer</button><button class="btn sec danger" onclick="delP()">Supprimer ce profil</button></div></div>`}
+function saveS(){const p=me(),n=$("#en").value.trim(),d=document.querySelector(".pk").dataset.i;if(n)p.n=n;if(d!=null){p.av=AV[d];p.col=CL[d%6]}p.max=+$("#em").value;p.auto=$("#ea").checked;sv();toast("Réglages enregistrés");app(1)}
+function delP(){if(!confirm("Supprimer ce profil ?"))return;P.splice(cur,1);cur=null;sv();profiles()}
+function go(v){view=v;qs="";if(v=="settings")sub="home";app();scrollTo(0,0)}
+function app(keep){const p=me(),y=scrollY;
+$("#app").innerHTML=`<nav class="${view=="home"?"":"sc"}">${`<span onclick="go('home')" style="cursor:pointer">${logo()}</span>`}<div class="lk">${[["home","Accueil"],["series","Séries"],["films","Films"],["list","Ma Liste"]].map(([v,l])=>`<button class="${view==v?"on":""}" onclick="go('${v}')">${l}</button>`).join("")}</div><input id="q" placeholder="Rechercher…" value="${qs}" oninput="qs=this.value;view=qs?'search':'home';body2()"><div class="me"><button onclick="event.stopPropagation();$('.menu').classList.toggle('o')">${av(p)}<span class="cr">▾</span></button><div class="menu"><small>Changer de profil</small>${P.map((x,i)=>i==cur?"":`<button onclick="pick(${i})">${av(x)}${x.n}</button>`).join("")}${P.length<5?`<button onclick="addP()"><div class="av" style="background:var(--s2)">+</div>Ajouter un profil</button>`:""}<hr><button onclick="go('settings')">⚙️ Réglages du compte</button><button onclick="cur=null;profiles()">👥 Gérer / quitter les profils</button></div></div></nav><main id="mn">${body()}</main>`;
+if(keep)scrollTo(0,y)}
+function body2(){$("#mn").innerHTML=body()}
+window.onscroll=()=>{const n=$("nav");if(n)n.classList.toggle("sc",view!="home"||scrollY>20)};boot();
+</script></body></html>
